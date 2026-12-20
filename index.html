@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe1">
+  <meta name="description" content="Genera laberintos diferentes, resuélvelos en pantalla y descárgalos para guardarlos o imprimirlos.">
+  <title>Laberinto vivo — crea, juega y descarga</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-theme="paper">
+  <div class="site-shell">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Laberinto vivo, inicio">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M8 8h28v7H15v7h14v7H15v7h21v-7M8 8v28"/><circle cx="8" cy="6" r="3"/><circle cx="36" cy="38" r="3"/></svg></span>
+        <span>LABERINTO <b>VIVO</b></span>
+      </a>
+      <div class="masthead-note"><span class="pulse-dot"></span> Generador de recorridos · sin fin</div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Tu mapa, tu ritmo, tu salida</p>
+          <h1 id="page-title">Cada giro,<br><em>un mapa nuevo.</em></h1>
+          <p class="intro-copy">Crea un laberinto, recórrelo desde la pantalla y llévate el mapa cuando encuentres la salida.</p>
+        </div>
+        <div class="intro-stamp" aria-hidden="true"><span>HECHO</span><strong>PARA<br>PERDERSE</strong><small>Y VOLVER</small></div>
+      </section>
+
+      <section class="workspace" aria-label="Generador y tablero">
+        <article class="board-card">
+          <div class="board-topline">
+            <div><p class="micro-label">MAPA EN CURSO</p><h2 id="maze-title">RECORRIDO 001</h2></div>
+            <div class="move-count" aria-live="polite"><strong id="move-count">0</strong><span>pasos</span></div>
+          </div>
+          <div class="board-frame">
+            <div id="maze-board" class="maze-board" tabindex="0" aria-label="Tablero interactivo; mueve el marcador con las flechas del teclado o toca una celda contigua abierta"></div>
+          </div>
+          <div class="board-caption">
+            <span id="maze-details">15 × 15 celdas</span>
+            <span class="seed-caption">SEMILLA <b id="seed-value">—</b></span>
+          </div>
+        </article>
+
+        <aside class="control-card" aria-label="Ajustes del laberinto">
+          <div class="control-heading"><span class="control-icon" aria-hidden="true">✳</span><div><p class="micro-label">MESA DE MAPAS</p><h2>Prepara tu reto</h2></div></div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="maze-size">Tamaño</label>
+              <select id="maze-size">
+                <option value="9">Corto · 9 × 9</option>
+                <option value="15" selected>Clásico · 15 × 15</option>
+                <option value="21">Largo · 21 × 21</option>
+                <option value="31">Extenso · 31 × 31</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="braid-level">Pasajes alternativos</label>
+              <select id="braid-level">
+                <option value="0">Una ruta · sin atajos</option>
+                <option value="0.12" selected>Algunos cruces</option>
+                <option value="0.28">Más posibilidades</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="maze-theme">Estética del mapa</label>
+              <select id="maze-theme">
+                <option value="paper">Papel de archivo</option>
+                <option value="blueprint">Plano técnico</option>
+                <option value="night">Noche eléctrica</option>
+                <option value="garden">Jardín geométrico</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="seed-input">Semilla opcional <span>para repetir un mapa</span></label>
+              <div class="seed-input-row"><input id="seed-input" type="text" maxlength="32" placeholder="Vacío = generar al azar" autocomplete="off"><button id="use-seed" class="text-button" type="button">Usar</button></div>
+            </div>
+          </div>
+
+          <div class="primary-actions">
+            <button id="new-maze" class="button button-primary" type="button"><span aria-hidden="true">＋</span> Crear laberinto</button>
+            <div class="button-row">
+              <button id="restart" class="button button-secondary" type="button">Volver al inicio</button>
+              <button id="show-hint" class="button button-secondary" type="button" aria-pressed="false">Ver pista</button>
+            </div>
+          </div>
+
+          <div class="download-area">
+            <p class="micro-label">GUARDA TU MAPA</p>
+            <div class="button-row">
+              <button id="download-svg" class="button button-outline" type="button">Descargar SVG</button>
+              <button id="download-png" class="button button-outline" type="button">Descargar PNG</button>
+            </div>
+          </div>
+
+          <div class="status-box" id="status" role="status" aria-live="polite">Entrada arriba a la izquierda. La salida espera abajo a la derecha.</div>
+          <div class="play-help">
+            <p class="micro-label">MUEVE EL MARCADOR</p>
+            <p>Usa las flechas o toca una celda abierta junto al marcador.</p>
+            <div class="d-pad" aria-label="Controles direccionales">
+              <button type="button" data-move="up" aria-label="Mover arriba">↑</button>
+              <button type="button" data-move="left" aria-label="Mover a la izquierda">←</button>
+              <button type="button" data-move="down" aria-label="Mover abajo">↓</button>
+              <button type="button" data-move="right" aria-label="Mover a la derecha">→</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="page-footer"><span>UN PUZZLE NUEVO CADA VEZ</span><span>ENTRADA <b>E</b> · SALIDA <b>S</b></span></footer>
+    </main>
+  </div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
